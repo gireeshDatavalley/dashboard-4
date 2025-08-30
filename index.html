@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Management Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .sidebar {
+            transition: all 0.3s ease;
+        }
+        .chart-container {
+            position: relative;
+            height: 250px;
+        }
+        .stats-card {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .stats-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        .progress-bar {
+            transition: width 1s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen flex">
+    <!-- Sidebar -->
+    <div class="sidebar bg-blue-800 text-white w-64 min-h-screen p-4">
+        <div class="flex items-center justify-center mb-8">
+            <img src="https://placehold.co/60x60" alt="College logo" class="w-12 h-12 rounded">
+            <h1 class="text-xl font-bold ml-3">College Admin</h1>
+        </div>
+        
+        <nav class="space-y-2">
+            <a href="#" class="flex items-center p-3 bg-blue-700 rounded-lg">
+                <i class="fas fa-chart-line mr-3"></i>
+                Dashboard
+            </a>
+            <a href="#" class="flex items-center p-3 hover:bg-blue-700 rounded-lg">
+                <i class="fas fa-users mr-3"></i>
+                Students
+            </a>
+            <a href="#" class="flex items-center p-3 hover:bg-blue-700 rounded-lg">
+                <i class="fas fa-user-tie mr-3"></i>
+                HODs & Faculty
+            </a>
+            <a href="#" class="flex items-center p-3 hover:bg-blue-700 rounded-lg">
+                <i class="fas fa-building mr-3"></i>
+                Departments
+            </a>
+            <a href="#" class="flex items-center p-3 hover:bg-blue-700 rounded-lg">
+                <i class="fas fa-graduation-cap mr-3"></i>
+                Academics
+            </a>
+            <a href="#" class="flex items-center p-3 hover:bg-blue-700 rounded-lg">
+                <i class="fas fa-chart-bar mr-3"></i>
+                Analytics
+            </a>
+            <a href="#" class="flex items-center p-3 hover:bg-blue-700 rounded-lg">
+                <i class="fas fa-cog mr-3"></i>
+                Settings
+            </a>
+        </nav>
+        
+        <div class="mt-8 p-4 bg-blue-900 rounded-lg">
+            <div class="flex items-center">
+                <img src="https://placehold.co/40x40" alt="Principal profile" class="w-10 h-10 rounded-full">
+                <div class="ml-3">
+                    <p class="font-semibold">Dr. Sarah Johnson</p>
+                    <p class="text-sm text-blue-200">Principal</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="flex-1 p-6">
+        <!-- Header -->
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="text-2xl font-bold text-gray-800">College Overview Dashboard</h2>
+            <div class="flex items-center space-x-4">
+                <div class="relative">
+                    <input type="text" placeholder="Search..." class="pl-10 pr-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
+                </div>
+                <button class="p-2 text-gray-600 hover:text-blue-600">
+                    <i class="fas fa-bell"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Stats Overview -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
+            <div class="stats-card bg-white p-6 rounded-lg shadow">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <p class="text-gray-600">Total Students</p>
+                        <p class="text-2xl font-bold text-blue-600">2,487</p>
+                        <p class="text-sm text-green-600"><i class="fas fa-arrow-up"></i> 5.2% from last year</p>
+                    </div>
+                    <div class="bg-blue-100 p-3 rounded-full">
+                        <i class="fas fa-users text-blue-600 text-xl"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stats-card bg-white p-6 rounded-lg shadow">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <p class="text-gray-600">HODs & Faculty</p>
+                        <p class="text-2xl font-bold text-green-600">143</p>
+                        <p class="text-sm text-green-600"><i class="fas fa-arrow-up"></i> 3.1% from last year</p>
+                    </div>
+                    <div class="bg-green-100 p-3 rounded-full">
+                        <i class="fas fa-user-tie text-green-600 text-xl"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stats-card bg-white p-6 rounded-lg shadow">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <p class="text-gray-600">Departments</p>
+                        <p class="text-2xl font-bold text-purple-600">8</p>
+                        <p class="text-sm text-gray-600">All active</p>
+                    </div>
+                    <div class="bg-purple-100 p-3 rounded-full">
+                        <i class="fas fa-building text-purple-600 text-xl"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stats-card bg-white p-6 rounded-lg shadow">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <p class="text-gray-600">Average GPA</p>
+                        <p class="text-2xl font-bold text-orange-600">3.42</p>
+                        <p class="text-sm text-green-600"><i class="fas fa-arrow-up"></i> 0.15 from last semester</p>
+                    </div>
+                    <div class="bg-orange-100 p-3 rounded-full">
+                        <i class="fas fa-graduation-cap text-orange-600 text-xl"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts Section -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+            <!-- Student Distribution Chart -->
+            <div class="bg-white p-6 rounded-lg shadow">
+                <h3 class="text-lg font-semibold mb-4">Student Distribution by Department</h3>
+                <div class="chart-container">
+                    <canvas id="departmentChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Performance Trend Chart -->
+            <div class="bg-white p-6 rounded-lg shadow">
+                <h3 class="text-lg font-semibold mb-4">Academic Performance Trend</h3>
+                <div class="chart-container">
+                    <canvas id="performanceChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- HODs Overview and Recent Activities -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+            <!-- HODs List -->
+            <div class="lg:col-span-2 bg-white p-6 rounded-lg shadow">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-lg font-semibold">Heads of Departments</h3>
+                    <button class="text-blue-600 text-sm">View All</button>
+                </div>
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between p-3 hover:bg-gray-50 rounded">
+                        <div class="flex items-center">
+                            <img src="https://placehold.co/40x40" alt="HOD portrait" class="w-10 h-10 rounded-full">
+                            <div class="ml-3">
+                                <p class="font-medium">Dr. Michael Chen</p>
+                                <p class="text-sm text-gray-600">Computer Science</p>
+                            </div>
+                        </div>
+                        <span class="px-3 py-1 bg-green-100 text-green-800 text-xs rounded-full">Active</span>
+                    </div>
+                    <!-- Additional HODs can be added here -->
+                </div>
+            </div>
+
+            <!-- Recent Activities -->
+            <div class="bg-white p-6 rounded-lg shadow">
+                <h3 class="text-lg font-semibold mb-4">Recent Activities</h3>
+                <div class="space-y-4">
+                    <div class="flex items-start">
+                        <div class="bg-blue-100 p-2 rounded-full mr-3">
+                            <i class="fas fa-user-graduate text-blue-600"></i>
+                        </div>
+                        <div>
+                            <p class="font-medium">New student registrations</p>
+                            <p class="text-sm text-gray-600">127 new students enrolled</p>
+                            <p class="text-xs text-gray-500">2 hours ago</p>
+                        </div>
+                    </div>
+                    <!-- Additional activities can be added here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Placement Partners and Rankings -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+            <!-- Placement Partners -->
+            <div class="bg-white p-6 rounded-lg shadow">
+                <h3 class="text-lg font-semibold mb-4">Placement Partners</h3>
+                <ul class="space-y-2">
+                    <li class="flex justify-between">
+                        <span>Company A</span>
+                        <span>50 Students Placed</span>
+                    </li>
+                    <li class="flex justify-between">
+                        <span>Company B</span>
+                        <span>30 Students Placed</span>
+                    </li>
+                    <li class="flex justify-between">
+                        <span>Company C</span>
+                        <span>20 Students Placed</span>
+                    </li>
+                    <li class="flex justify-between">
+                        <span>Company D</span>
+                        <span>40 Students Placed</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- College Ranking -->
+            <div class="bg-white p-6 rounded-lg shadow">
+                <h3 class="text-lg font-semibold mb-4">College Ranking</h3>
+                <p class="text-2xl font-bold text-blue-600">Rank: 15</p>
+                <p class="text-sm text-gray-600">National Ranking among Engineering Colleges</p>
+            </div>
+        </div>
+
+        <!-- Events and Contests -->
+        <div class="bg-white p-6 rounded-lg shadow mb-6">
+            <h3 class="text-lg font-semibold mb-4">Events and Contests</h3>
+            <div class="space-y-4">
+                <div class="flex justify-between">
+                    <div>
+                        <p class="font-medium">Tech Fest 2023</p>
+                        <p class="text-sm text-gray-600">Winner: Team Alpha</p>
+                        <p class="text-sm text-gray-600">Runner-up: Team Beta</p>
+                    </div>
+                    <span class="text-sm text-gray-500">Date: 2023-09-15</span>
+                </div>
+                <div class="flex justify-between">
+                    <div>
+                        <p class="font-medium">Hackathon 2023</p>
+                        <p class="text-sm text-gray-600">Winner: Team Gamma</p>
+                        <p class="text-sm text-gray-600">Runner-up: Team Delta</p>
+                    </div>
+                    <span class="text-sm text-gray-500">Date: 2023-10-05</span>
+                </div>
+                <!-- Additional events can be added here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Department Distribution Chart
+            const deptCtx = document.getElementById('departmentChart').getContext('2d');
+            new Chart(deptCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Computer Science', 'Mathematics', 'Engineering', 'Business', 'Science', 'Arts', 'Medical', 'Law'],
+                    datasets: [{
+                        data: [450, 320, 380, 280, 310, 270, 230, 247],
+                        backgroundColor: [
+                            '#3B82F6', '#10B981', '#8B5CF6', '#F59E0B',
+                            '#EF4444', '#EC4899', '#06B6D4', '#6366F1'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'right'
+                        }
+                    }
+                }
+            });
+
+            // Performance Trend Chart
+            const perfCtx = document.getElementById('performanceChart').getContext('2d');
+            new Chart(perfCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+                    datasets: [{
+                        label: 'Average GPA',
+                        data: [3.2, 3.3, 3.25, 3.4, 3.35, 3.45, 3.3, 3.5, 3.4, 3.45, 3.5, 3.42],
+                        borderColor: '#3B82F6',
+                        tension: 0.3,
+                        fill: false
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: false,
+                            min: 3.0,
+                            max: 4.0
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
